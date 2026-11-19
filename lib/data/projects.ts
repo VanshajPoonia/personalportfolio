@@ -139,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: "already-filed",
-    title: "Already Filed",
+    title: "IssueTwin",
     tagline: "Finds the open GitHub issues that were already filed.",
     summary:
       "An open embedding model reads a repository's issues inside the browser tab and lists the open ones that repeat an earlier report, with the duplicate comment ready to paste. On zed and neovim, which it was never tuned on, the issue maintainers linked was in its top three 65% and 58% of the time, against 38% and 39% for keyword search.",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     deployment: { status: "live", url: "https://vanshajpoonia.github.io/already-filed/" },
     media: {
       desktop: "/work/already-filed-desktop.webp",
-      alt: "Already Filed on a snapshot of ollama/ollama: 51 of 2,585 open issues flagged, the first pairing issue 17438 with the earlier issue 17437 and a button to copy the duplicate comment",
+      alt: "IssueTwin on a snapshot of ollama/ollama: 51 of 2,585 open issues flagged, the first pairing issue 17438 with the earlier issue 17437 and a button to copy the duplicate comment",
     },
   },
   {
@@ -177,10 +177,10 @@ export const projects: Project[] = [
   },
   {
     slug: "open-model-browser-apps",
-    title: "Open models in the browser",
+    title: "Private AI Apps",
     tagline: "Seven small apps where the model runs inside the browser tab.",
     summary:
-      "Seven apps from four weeks of Hacktoberfest AI challenges, each running an open-weight model in the browser tab, from Whisper and CLIP to Gemma 3 and Kokoro. Nothing is uploaded, and the code around each model does most of the work. In Proof of Grass, adding classes for rooms and screens cut the indoor photos that wrongly filled a bingo square from 29 of 29 to none.",
+      "Seven apps from four weeks of Hacktoberfest AI challenges, each running an open-weight model in the browser tab, from Whisper and CLIP to Gemma 3 and Kokoro. Nothing is uploaded, and the code around each model does most of the work. In TouchGrass Bingo, adding classes for rooms and screens cut the indoor photos that wrongly filled a bingo square from 29 of 29 to none.",
     year: "2026",
     status: "shipped",
     categories: ["ai-ml"],

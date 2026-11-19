@@ -584,7 +584,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   "open-model-browser-apps": {
     overview:
-      "In October 2026 I entered DEV's Hacktoberfest open-source AI challenge every week for four weeks, with two apps a week. Each one runs an open-weight model inside the browser tab, so it is a static page with no server, no API key, and nothing uploaded. Already Filed came out of the same run and has its own entry. These are the other seven.",
+      "In October 2026 I entered DEV's Hacktoberfest open-source AI challenge every week for four weeks, with two apps a week. Each one runs an open-weight model inside the browser tab, so it is a static page with no server, no API key, and nothing uploaded. IssueTwin came out of the same run and has its own entry. These are the other seven.",
     related: ["already-filed", "tensortrail"],
     sections: [
       {
@@ -611,34 +611,34 @@ export const caseStudies: Record<string, CaseStudy> = {
           <List
             items={[
               <>
-                <strong>Lazy Susan.</strong>{" "}
+                <strong>SplitSnap.</strong>{" "}
                 Photograph a receipt, tap who had what, paste the split. Donut reads
                 the receipt, and Florence-2 OCR takes a second look when the lines do not add up to the total. On
                 436 receipts it had never seen, the green &quot;adds up&quot; tick was exactly right 93% of the
-                time. <AppLinks name="Lazy Susan" slug="lazy-susan" />
+                time. <AppLinks name="SplitSnap" slug="lazy-susan" />
               </>,
               <>
-                <strong>Fine Print.</strong> Finds the clauses in a freelance contract that cost you money, with
+                <strong>ClauseGuard.</strong> Finds the clauses in a freelance contract that cost you money, with
                 EmbeddingGemma and 14 small classifiers trained on lawyer-marked contracts. On 102 held-out
                 contracts it found 66% of the highlighted clauses with 4.6 false alarms each. Ctrl+F found 49%
-                with 10.5. <AppLinks name="Fine Print" slug="fine-print" />
+                with 10.5. <AppLinks name="ClauseGuard" slug="fine-print" />
               </>,
               <>
-                <strong>Backlist.</strong> Turns a book you wrote into an audiobook on your own laptop. Kokoro
+                <strong>AuthorVoice.</strong> Turns a book you wrote into an audiobook on your own laptop. Kokoro
                 narrates and Whisper listens back to every line. On books it was never tuned on, it caught 97% of
                 296 planted faults with one false alarm in 80 clean lines.{" "}
-                <AppLinks name="Backlist" slug="backlist" />
+                <AppLinks name="AuthorVoice" slug="backlist" />
               </>,
               <>
-                <strong>Proof of Grass.</strong> A daily outdoor bingo card that only a real photo can fill,
+                <strong>TouchGrass Bingo.</strong> A daily outdoor bingo card that only a real photo can fill,
                 judged by CLIP on the phone. The shipped judge fills the right square for 99 of 102 outdoor
-                photos and for none of 29 indoor ones. <AppLinks name="Proof of Grass" slug="proof-of-grass" />
+                photos and for none of 29 indoor ones. <AppLinks name="TouchGrass Bingo" slug="proof-of-grass" />
               </>,
               <>
-                <strong>Sidequest.</strong> Turns the OpenStreetMap around you into a short walking quest. Code
+                <strong>WalkQuest.</strong> Turns the OpenStreetMap around you into a short walking quest. Code
                 picks the stops and the route, and Gemma 3 1B only writes one small mission per stop. A checker
                 that rejects invented names and dates, with a retry and a plain template as the last resort,
-                took clean missions from 16 of 24 to 24 of 24. <AppLinks name="Sidequest" slug="sidequest" />
+                took clean missions from 16 of 24 to 24 of 24. <AppLinks name="WalkQuest" slug="sidequest" />
               </>,
               <>
                 <strong>SafePlate.</strong> An allergy-aware meal planner that compares what an ingredient means
@@ -647,10 +647,10 @@ export const caseStudies: Record<string, CaseStudy> = {
                 <AppLinks name="SafePlate" slug="safeplate" />
               </>,
               <>
-                <strong>Nani&apos;s Kitchen.</strong> Turns voice memos of spoken recipes into a printable
+                <strong>RecipeMemo.</strong> Turns voice memos of spoken recipes into a printable
                 recipe book, with Whisper transcribing in the tab. Its tests cover the recipe parser, not the
                 transcription, so there is no accuracy number to quote.{" "}
-                <AppLinks name="Nani's Kitchen" slug="nanis-kitchen" />
+                <AppLinks name="RecipeMemo" slug="nanis-kitchen" />
               </>,
             ]}
           />
@@ -663,8 +663,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           <List
             items={[
               <>
-                <strong>The code around the model moved the numbers.</strong> In Sidequest, better prompts went
-                from 8 to 16 clean missions out of 24, and the checker did the rest. In Lazy Susan, checking the
+                <strong>The code around the model moved the numbers.</strong> In WalkQuest, better prompts went
+                from 8 to 16 clean missions out of 24, and the checker did the rest. In SplitSnap, checking the
                 receipt&apos;s own arithmetic took fully right receipts from 3% to 21% before a second model was
                 added.
               </>,
@@ -673,12 +673,12 @@ export const caseStudies: Record<string, CaseStudy> = {
                 102 against the small one&apos;s 99, so the small one ships.
               </>,
               <>
-                <strong>Test the trap, not only the result.</strong> Proof of Grass&apos;s second design beat
+                <strong>Test the trap, not only the result.</strong> TouchGrass Bingo&apos;s second design beat
                 the first on outdoor photos. Then photos of rooms and screens went into the test set, and every
                 one of them filled a square.
               </>,
               <>
-                <strong>Report the bad number too.</strong> Lazy Susan reads receipts worse in Chrome than in
+                <strong>Report the bad number too.</strong> SplitSnap reads receipts worse in Chrome than in
                 Node, 23% fully right against 36% on the same 50 receipts, and its README says so.
               </>,
             ]}
