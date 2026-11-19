@@ -33,7 +33,7 @@ const diagrams: Record<DiagramKey, { caption: string; stages: Stage[] }> = {
     ],
   },
   atlas: {
-    caption: "ATLAS request path",
+    caption: "Atlas request path",
     stages: [
       { label: "UI", detail: "shared shell, palette, boards, calendar" },
       { label: "Capability layer", detail: "one place that answers can-this-user" },

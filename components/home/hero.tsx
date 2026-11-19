@@ -50,7 +50,7 @@ function channels(): Channel[] {
       { label: "Baseline", value: "Keyword search: 38%, 39%" },
     ]),
     projectChannel("project-management-atlas", "Product", [
-      // From the ATLAS case study: a read-only production audit (Sep 2026).
+      // From the Atlas case study: a read-only production audit (Sep 2026).
       { label: "In production", value: "All 79 tables under row-level security" },
     ]),
     {

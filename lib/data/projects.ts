@@ -80,7 +80,7 @@ export const projects: Project[] = [
   },
   {
     slug: "project-management-atlas",
-    title: "Project Management ATLAS",
+    title: "Atlas",
     tagline: "A project and marketing workspace with a data-aware AI assistant.",
     summary:
       "Boards, custom fields, saved views, a marketing content calendar, and an assistant that reads the user's real workspace through the same row-level-security boundary the UI uses. Deployed for one organisation.",
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       note: "Deployed behind sign-in for a single organisation",
     },
     caseStudy: true,
-    media: { diagram: "atlas", alt: "ATLAS request path from the UI through the session client to Postgres row-level security" },
+    media: { diagram: "atlas", alt: "Atlas request path from the UI through the session client to Postgres row-level security" },
   },
   {
     slug: "tensortrail",

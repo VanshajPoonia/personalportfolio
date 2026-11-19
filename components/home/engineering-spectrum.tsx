@@ -14,14 +14,14 @@ const layers = [
     layer: "Product",
     description: "Applications people sign into and use to do their job.",
     projects: [
-      { name: "Project Management ATLAS", href: "/work/project-management-atlas" },
+      { name: "Atlas", href: "/work/project-management-atlas" },
       { name: "Intacct", href: "/work#intacct" },
     ],
   },
   {
     layer: "AI systems",
     description: "Routing, tool use, memory, and metering around hosted models.",
-    projects: [{ name: "ATLAS assistant", href: "/work/project-management-atlas#ai" }],
+    projects: [{ name: "Atlas assistant", href: "/work/project-management-atlas#ai" }],
   },
   {
     layer: "ML internals",

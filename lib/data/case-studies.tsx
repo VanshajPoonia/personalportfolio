@@ -284,7 +284,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   "project-management-atlas": {
     overview:
-      "ATLAS is a project and marketing workspace running in production for one organisation. It has boards, tasks, subtasks, custom fields, saved views, goals and milestones, a marketing content calendar, teams, and an AI assistant that can read the user's actual work. The engineering interest is not the board; it is what happens when you give an assistant database access without giving it a way around the permission model.",
+      "Atlas is a project and marketing workspace running in production for one organisation. It has boards, tasks, subtasks, custom fields, saved views, goals and milestones, a marketing content calendar, teams, and an AI assistant that can read the user's actual work. The engineering interest is not the board; it is what happens when you give an assistant database access without giving it a way around the permission model.",
     related: ["intacct", "tensortrail"],
     sections: [
       {

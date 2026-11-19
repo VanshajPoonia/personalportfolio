@@ -22,7 +22,7 @@ const now = [
     label: "Building",
     items: [
       { text: "ChronoOS, a hobby operating system in Rust", href: "/work/chronosapien" },
-      { text: "Project Management ATLAS, in production for one organisation", href: "/work/project-management-atlas" },
+      { text: "Atlas, in production for one organisation", href: "/work/project-management-atlas" },
       { text: "AI and LLM features at Helix Grid", href: "/experience#helix-grid" },
     ],
   },
