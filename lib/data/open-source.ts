@@ -63,6 +63,7 @@ export const upstreamProjects: UpstreamProject[] = [
     name: "Blowhorn",
     about: "An AI social media manager. Its website, its tells bot-detection check and its Homebrew tap.",
     repos: ["blowhorn-ai/blowhorn-site", "blowhorn-ai/tells", "blowhorn-ai/homebrew-tap"],
+    membership: "Member of the blowhorn-ai org since Nov 2026",
   },
   {
     slug: "holidays",
