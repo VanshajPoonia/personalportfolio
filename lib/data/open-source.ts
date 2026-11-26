@@ -11,7 +11,7 @@
  * `writeUp`; the rest show as one line with their diff size.
  */
 
-export const contributionsLastVerified = "2026-11-12"
+export const contributionsLastVerified = "2026-11-26"
 
 export type ContributionStatus = "merged" | "open"
 
@@ -163,18 +163,18 @@ export const contributions: Contribution[] = [
   }),
   pr("PictoPy", "AOSSIE-Org/PictoPy", 1667, "open", "2026-10-27", "Keep a backend test from writing into the real thumbnails folder", [9, 1, 1]),
   pr("PictoPy", "AOSSIE-Org/PictoPy", 1498, "open", "2026-08-19", "Retire TEST_MODE and build on the test database guard", [37, 29, 8]),
-  pr("PictoPy", "AOSSIE-Org/PictoPy", 1480, "open", "2026-08-09", "Strip filler comments and dead commented-out code across 171 files", [336, 1564, 171]),
-  pr("PictoPy", "AOSSIE-Org/PictoPy", 1354, "open", "2026-06-30", "Rename a misleadingly named build feature and fail loudly when a release lacks it", [182, 134, 6]),
-  pr("PictoPy", "AOSSIE-Org/PictoPy", 1353, "open", "2026-06-30", "Remove a SQLite pragma that affected no queries", [79, 5, 2]),
+  pr("PictoPy", "AOSSIE-Org/PictoPy", 1480, "open", "2026-08-09", "Strip filler comments and dead commented-out code across 171 files", [301, 1552, 170]),
+  pr("PictoPy", "AOSSIE-Org/PictoPy", 1354, "open", "2026-06-30", "Rename a misleadingly named build feature and fail loudly when a release lacks it", [180, 134, 6]),
+  pr("PictoPy", "AOSSIE-Org/PictoPy", 1353, "open", "2026-06-30", "Remove a SQLite pragma that affected no queries", [75, 1, 2]),
   pr("PictoPy", "AOSSIE-Org/PictoPy", 1266, "merged", "2026-05-14", "Fix Markdown lint errors and add the check to CI", [183, 125, 19]),
 
   // Plane
-  pr("Plane", "makeplane/plane", 10232, "open", "2026-11-09", "Keyboard selection in selects without a search field", [143, 3, 5], {
+  pr("Plane", "makeplane/plane", 10232, "open", "2026-11-09", "Keyboard selection in selects without a search field", [128, 3, 5], {
     summary:
       "Twenty-seven selects, including work item priority, member role and module status, opened with Enter and then ignored every navigation key, because base-ui drives list navigation from a search input these selects do not have. The select now moves focus to the list when there is no search field, with tests that fail before the change.",
     tags: ["TypeScript", "React", "Accessibility", "Testing"],
   }),
-  pr("Plane", "makeplane/plane", 10223, "open", "2026-11-08", "Keep the mobile calendar's selected day on screen", [27, 6, 1], {
+  pr("Plane", "makeplane/plane", 10223, "open", "2026-11-08", "Keep the mobile calendar's selected day on screen", [24, 6, 1], {
     summary:
       "On mobile, moving to another month or week kept the old selected day, so the list under the calendar went empty and quick add created work items on the wrong date. The selected day is now derived from the range on screen, including weeks with hidden weekends, and was checked step by step across every navigation control.",
     tags: ["TypeScript", "React", "Mobile"],
@@ -182,14 +182,14 @@ export const contributions: Contribution[] = [
   pr("Plane", "makeplane/plane", 10190, "open", "2026-11-03", "Show the mobile calendar's day list once instead of twice", [2, 28, 1]),
 
   // Layer5
-  pr("Layer5", "layer5io/layer5", 8337, "open", "2026-11-08", "URL inventory and per-collection checks for the Hugo migration", [397, 25, 8], {
+  pr("Layer5", "layer5io/layer5", 8337, "merged", "2026-11-25", "URL inventory and per-collection checks for the Hugo migration", [389, 25, 8], {
     summary:
       "Moving the Layer5 site from Gatsby to Hugo needed a way to tell which live URLs the new site still serves. Built an inventory of all 1,483 URLs from the sitemap, the redirects and the deployed build, and a CI check that reports what is missing per collection, so each collection can become a hard gate once it is migrated.",
     tags: ["JavaScript", "CI", "Hugo", "Site migration"],
   }),
 
   // Jaeger
-  pr("Jaeger", "jaegertracing/jaeger-ui", 4718, "open", "2026-11-03", "Correct screen reader roles for expand toggles", [75, 61, 16], {
+  pr("Jaeger", "jaegertracing/jaeger-ui", 4718, "open", "2026-11-03", "Correct screen reader roles for expand toggles", [109, 65, 16], {
     summary:
       "Expand and collapse controls in the trace view used role=\"switch\", so screen readers announced them as on/off switches. Moved them to buttons with aria-expanded, and compared Chrome's accessibility tree before and after.",
     tags: ["TypeScript", "React", "Accessibility"],
@@ -212,7 +212,6 @@ export const contributions: Contribution[] = [
     tags: ["TypeScript", "API integration"],
   }),
   pr("Rocket.Chat", "RocketChat/Rocket.Chat", 41186, "open", "2026-07-05", "Return the permissions table to page one when the filter changes", [47, 26, 4]),
-  pr("Rocket.Chat", "RocketChat/Rocket.Chat", 41134, "open", "2026-07-01", "Position overlays correctly inside tables", [30, 15, 3]),
 
   // OpenWISP
   pr("OpenWISP", "openwisp/ansible-openwisp2", 632, "open", "2026-07-01", "Keep the Django log owned by the web server user", [99, 0, 3], {
@@ -220,8 +219,8 @@ export const contributions: Contribution[] = [
       "The cron jobs ran from root's crontab, so when the Django log rotated the new file belonged to root, and every process running as www-data then failed at startup. Moved the jobs to the application user, created the log ahead of time with the right owner, and added regression tests for both.",
     tags: ["Ansible", "Linux permissions", "Provisioning"],
   }),
-  pr("OpenWISP", "openwisp/netjsonconfig", 434, "open", "2026-11-10", "Test netjsonconfig on Python 3.14 and 3.15 in CI", [3, 1, 1]),
-  pr("OpenWISP", "openwisp/netdiff", 187, "open", "2026-11-10", "Test netdiff on Python 3.14 and 3.15 in CI", [3, 1, 1]),
+  pr("OpenWISP", "openwisp/netjsonconfig", 434, "merged", "2026-11-13", "Test netjsonconfig on Python 3.14 and 3.15 in CI", [5, 1, 2]),
+  pr("OpenWISP", "openwisp/netdiff", 187, "open", "2026-11-10", "Test netdiff on Python 3.14 and 3.15 in CI", [5, 1, 2]),
 
   // GoogleTest
   pr("GoogleTest", "google/googletest", 4989, "open", "2026-06-01", "Flags to suppress individual startup notes", [246, 9, 11], {
