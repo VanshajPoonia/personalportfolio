@@ -632,7 +632,7 @@ export const openContributions = contributions.filter((c) => c.status === "open"
 export const latestMerged = [...mergedContributions].sort((a, b) => b.date.localeCompare(a.date))[0]
 
 /** Three picks for the homepage: two merged write-ups and the strongest open one. */
-export const contributionHighlights = ["pictopy-1392", "pictopy-1374", "plane-10232"].map((id) => {
+export const contributionHighlights = ["pictopy-1392", "ente-14715", "plane-10232"].map((id) => {
   const found = contributions.find((c) => c.id === id)
   if (!found) throw new Error(`Unknown contribution highlight: ${id}`)
   return found
