@@ -188,6 +188,9 @@ export default function OpenSourcePage() {
                     {project.name}
                   </h2>
                   <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{project.about}</p>
+                  {project.membership && (
+                    <p className="font-mono text-[13px] text-muted-foreground">{project.membership}</p>
+                  )}
                   <Counts merged={merged} open={open} />
                   <ul className="space-y-1.5 pt-1">
                     {project.repos.map((repo) => (

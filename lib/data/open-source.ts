@@ -23,6 +23,8 @@ export interface UpstreamProject {
   about: string
   /** Every repository I have a pull request in, owner/name. */
   repos: string[]
+  /** Set when the project invited me into its GitHub org. */
+  membership?: string
 }
 
 export interface Contribution {
