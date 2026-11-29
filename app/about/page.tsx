@@ -82,7 +82,7 @@ export default function AboutPage() {
               transfers.
             </p>
             <p>
-              I work part-time as a software engineer at{" "}
+              I work part-time as an AI engineer at{" "}
               <Link href="/experience#helix-grid" className="text-primary hover:underline">
                 Helix Grid
               </Link>

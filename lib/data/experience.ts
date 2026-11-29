@@ -24,7 +24,7 @@ export const experience: ExperienceItem[] = [
   {
     slug: "helix-grid",
     organisation: "Helix Grid",
-    role: "Software Engineer",
+    role: "AI Engineer",
     arrangement: "Part-time",
     period: "Jun 2025 - present",
     current: true,

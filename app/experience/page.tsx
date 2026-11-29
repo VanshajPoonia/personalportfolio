@@ -13,7 +13,7 @@ import { pageMetadata, person } from "@/lib/data/site"
 export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description:
-    "Vanshaj Poonia's roles: software engineer at Helix Grid working on AI and LLM features, open source contributor since 2021, and earlier work with codedamn and Symbl.ai.",
+    "Vanshaj Poonia's roles: AI engineer at Helix Grid building LLM features, open source contributor since 2021, and earlier work with codedamn and Symbl.ai.",
   path: "/experience",
 })
 
