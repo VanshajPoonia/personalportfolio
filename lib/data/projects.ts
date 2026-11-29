@@ -91,7 +91,6 @@ export const projects: Project[] = [
     role: "Solo",
     featured: true,
     priority: 95,
-    github: "https://github.com/VanshajPoonia/projectmanagementatlas",
     deployment: {
       status: "private",
       note: "Deployed behind sign-in for a single organisation",
