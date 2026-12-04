@@ -50,6 +50,13 @@ const nextConfig = {
 
   async redirects() {
     return [
+      // www also serves the site, so send it to the bare domain the canonicals name
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.vanshajpoonia.com" }],
+        destination: "https://vanshajpoonia.com/:path*",
+        permanent: true,
+      },
       // Projects became Work. Case-study slugs are unchanged, so the catch-all
       // carries them across; it is listed after the index rule so /projects
       // itself is not swallowed by it.
