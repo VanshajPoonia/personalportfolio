@@ -8,7 +8,7 @@ import { Section } from "@/components/layout/section"
 import { ExternalLink } from "@/components/ui/external-link"
 import { education, skillGroups } from "@/lib/data/experience"
 import { pageMetadata, person } from "@/lib/data/site"
-import { generatePersonStructuredData, jsonLd } from "@/lib/structured-data"
+import { generateProfilePageStructuredData, jsonLd } from "@/lib/structured-data"
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -47,7 +47,7 @@ const now = [
 export default function AboutPage() {
   return (
     <SiteShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(generatePersonStructuredData())} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(generateProfilePageStructuredData())} />
 
       <PageHeader
         title="I keep going one layer down."

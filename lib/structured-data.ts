@@ -1,18 +1,24 @@
+import { experience } from "@/lib/data/experience"
 import { person, positioning, siteUrl } from "@/lib/data/site"
 
 /**
- * JSON-LD generators. Kept deliberately small: enough for a search engine to
- * resolve who this is and what each page is, without stuffing `knowsAbout`
- * with every technology on the site.
+ * JSON-LD generators. Every node points at one Person `@id`, so search engines
+ * see one person across the home page, About, case studies and notes.
  */
 
-export function generatePersonStructuredData() {
+export const personId = `${siteUrl}/#person`
+const websiteId = `${siteUrl}/#website`
+
+function personNode() {
+  const current = experience.find((item) => item.current && item.slug !== "open-source")
   return {
-    "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId,
     name: person.name,
     url: siteUrl,
     jobTitle: person.title,
+    description: positioning.metaDescription,
+    email: `mailto:${person.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Jodhpur", addressRegion: "Rajasthan", addressCountry: "IN" },
     // `affiliation` rather than `alumniOf`: the degree is in progress, not conferred.
     affiliation: {
@@ -20,8 +26,26 @@ export function generatePersonStructuredData() {
       name: "Indian Institute of Technology Jodhpur",
       url: "https://iitj.ac.in",
     },
+    ...(current ? { worksFor: { "@type": "Organization", name: current.organisation } } : {}),
     sameAs: [person.github, person.linkedin, person.x],
     knowsAbout: ["Full-stack web development", "AI systems", "Systems programming", "Machine learning"],
+  }
+}
+
+const personRef = { "@type": "Person", "@id": personId, name: person.name, url: siteUrl }
+
+export function generatePersonStructuredData() {
+  return { "@context": "https://schema.org", ...personNode() }
+}
+
+export function generateProfilePageStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${siteUrl}/about`,
+    name: `About ${person.name}`,
+    isPartOf: { "@id": websiteId },
+    mainEntity: personNode(),
   }
 }
 
@@ -29,10 +53,13 @@ export function generateWebsiteStructuredData() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: person.name,
     url: siteUrl,
     description: positioning.metaDescription,
-    author: { "@type": "Person", name: person.name, url: siteUrl },
+    inLanguage: "en",
+    author: { "@id": personId },
+    publisher: { "@id": personId },
   }
 }
 
@@ -52,8 +79,23 @@ export function generateProjectStructuredData(project: {
     url: `${siteUrl}/work/${project.slug}`,
     codeRepository: project.github,
     programmingLanguage: project.technologies,
-    author: { "@type": "Person", name: person.name, url: siteUrl },
+    author: personRef,
     ...(project.deploymentUrl ? { targetProduct: { "@type": "WebApplication", url: project.deploymentUrl } } : {}),
+  }
+}
+
+export function generateNoteStructuredData(note: { title: string; summary: string; slug: string; date: string }) {
+  const url = `${siteUrl}/workbench/${note.slug}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: note.title,
+    description: note.summary,
+    datePublished: note.date,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    author: personRef,
   }
 }
 
