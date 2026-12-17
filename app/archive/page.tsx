@@ -11,7 +11,7 @@ import { pageMetadata, person } from "@/lib/data/site"
 export const metadata: Metadata = pageMetadata({
   title: "Archive",
   description:
-    "Earlier work: an abandoned browser developer platform, a small programming language, clones, and learning builds, consolidated one entry per project rather than one per repository.",
+    "Earlier work by Vanshaj Poonia: an abandoned browser developer platform, a small programming language, clones and learning builds.",
   path: "/archive",
 })
 

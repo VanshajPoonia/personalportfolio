@@ -18,7 +18,7 @@ import {
 import { pageMetadata } from "@/lib/data/site"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Work",
+  title: "Work: Projects and Case Studies",
   description:
     "Products, systems, and developer tools built by Vanshaj Poonia, with build status and deployment status recorded separately for each one.",
   path: "/work",

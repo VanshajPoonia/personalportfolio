@@ -30,6 +30,8 @@ export interface Project {
   canonicalNote?: string
   tagline: string
   summary: string
+  /** Search result text when the summary runs past 160 characters. */
+  metaDescription?: string
   year: string
   status: ProjectStatus
   categories: ProjectCategory[]
@@ -66,6 +68,8 @@ export const projects: Project[] = [
     tagline: "A hobby operating system written in Rust.",
     summary:
       "A no_std x86_64 kernel that boots under QEMU, draws its own framebuffer console, and hands you a shell. Built to understand boot, memory, interrupts, and filesystems by writing them.",
+    metaDescription:
+      "ChronoOS is a hobby operating system in Rust. A no_std x86_64 kernel that boots under QEMU, draws its own framebuffer console and hands you a shell.",
     year: "2026",
     status: "active",
     categories: ["systems"],
@@ -84,6 +88,8 @@ export const projects: Project[] = [
     tagline: "A project and marketing workspace with a data-aware AI assistant.",
     summary:
       "Boards, custom fields, saved views, a marketing content calendar, and an assistant that reads the user's real workspace through the same row-level-security boundary the UI uses. Deployed for one organisation.",
+    metaDescription:
+      "Atlas is a project and marketing workspace with boards, saved views, a content calendar and an assistant that reads data through Postgres row-level security.",
     year: "2026",
     status: "active",
     categories: ["product", "ai-ml"],
@@ -104,6 +110,8 @@ export const projects: Project[] = [
     tagline: "A neural network framework built on NumPy, from the autograd up.",
     summary:
       "Reverse-mode automatic differentiation, broadcasting-aware gradients, convolutions, optimisers, and a trainer, written so the machinery stays readable. 137 tests and a finite-difference gradient checker keep it honest.",
+    metaDescription:
+      "TensorTrail is a neural network framework on NumPy with reverse-mode autodiff, convolutions, optimisers and a trainer, checked by 137 tests.",
     year: "2026",
     status: "shipped",
     categories: ["ai-ml"],
@@ -180,6 +188,8 @@ export const projects: Project[] = [
     tagline: "Seven small apps where the model runs inside the browser tab.",
     summary:
       "Seven apps from four weeks of Hacktoberfest AI challenges, each running an open-weight model in the browser tab, from Whisper and CLIP to Gemma 3 and Kokoro. Nothing is uploaded, and the code around each model does most of the work. In TouchGrass Bingo, adding classes for rooms and screens cut the indoor photos that wrongly filled a bingo square from 29 of 29 to none.",
+    metaDescription:
+      "Seven small AI apps where an open-weight model runs inside the browser tab, from Whisper and CLIP to Gemma 3 and Kokoro. Nothing is uploaded.",
     year: "2026",
     status: "shipped",
     categories: ["ai-ml"],

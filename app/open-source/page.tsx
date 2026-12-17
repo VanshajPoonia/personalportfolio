@@ -17,9 +17,9 @@ import {
 import { pageMetadata, person } from "@/lib/data/site"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Open Source",
+  title: "Open Source Pull Requests",
   description:
-    "Pull requests authored by Vanshaj Poonia against PictoPy, Plane, Layer5, Jaeger, Joplin, Rocket.Chat, OpenWISP, GoogleTest and Zulip, with merge status checked against GitHub for each.",
+    "Pull requests by Vanshaj Poonia to PictoPy, Plane, Layer5, Jaeger, Joplin, Rocket.Chat, OpenWISP, GoogleTest and Zulip, each with its merge status checked.",
   path: "/open-source",
 })
 

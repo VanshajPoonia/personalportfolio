@@ -35,7 +35,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     title: project.title,
-    description: project.summary,
+    description: project.metaDescription ?? project.summary,
     path: `/work/${project.slug}`,
     type: "article",
     // A screenshot makes a better card than the generic one; a project with
