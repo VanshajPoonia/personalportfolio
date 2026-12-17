@@ -5,9 +5,7 @@ import { workbenchPosts } from "@/lib/data/workbench"
 import { siteUrl } from "@/lib/data/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-
-  const staticRoutes: MetadataRoute.Sitemap = ([
+  const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/work`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/open-source`, changeFrequency: "weekly", priority: 0.85 },
@@ -16,11 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/workbench`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/archive`, changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/research`, changeFrequency: "yearly", priority: 0.3 },
-  ] as const).map((entry) => ({ ...entry, lastModified: now }))
+  ]
 
   const caseStudies: MetadataRoute.Sitemap = getCaseStudyProjects().map((project) => ({
     url: `${siteUrl}/work/${project.slug}`,
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.85,
   }))
@@ -34,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const designStudies: MetadataRoute.Sitemap = blueprints.map((blueprint) => ({
     url: `${siteUrl}/workbench/incubator/${blueprint.slug}`,
-    lastModified: now,
     changeFrequency: "yearly",
     priority: 0.35,
   }))
