@@ -63,6 +63,10 @@ export default function AboutPage() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="max-w-prose space-y-5 leading-relaxed lg:col-span-7">
             <p>
+              I&apos;m {person.name}, a full stack and AI developer based in {person.location}. I study Artificial
+              Intelligence and Data Science at {education.shortName}.
+            </p>
+            <p>
               The order matters. Building products taught me that most hard problems are really data-model
               problems wearing a user-interface costume. Building AI products taught me that the interesting
               engineering is in routing, permissions, and metering, not in the model call. Writing a neural
