@@ -8,6 +8,7 @@ import { ContactCTA } from "@/components/footer"
 import { Container } from "@/components/layout/section"
 import { getWorkbenchPostBySlug, workbenchPosts } from "@/lib/data/workbench"
 import { pageMetadata } from "@/lib/data/site"
+import { generateNoteStructuredData, jsonLd } from "@/lib/structured-data"
 
 export function generateStaticParams() {
   return workbenchPosts.map((post) => ({ slug: post.slug }))
@@ -60,6 +61,7 @@ export default async function WorkbenchNotePage({ params }: { params: Promise<{ 
 
   return (
     <SiteShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(generateNoteStructuredData(post))} />
       <article>
         <div className="border-b border-border">
           <Container width="prose">
