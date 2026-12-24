@@ -11,7 +11,7 @@ This is the constraint everything else serves.
 - Deployment URLs are opened by hand before being marked `live`. If a
   deployment cannot be reached, the card says so instead of rendering a link
   that 404s. `projectsLastVerified` records when this was last done.
-- Open-source entries record real merge state, checked against the GitHub API.
+- Open-source entries record real merge state, checked against the GitHub and GitLab APIs.
   A fork is not a contribution. An open pull request is labelled `open`.
 - Multi-repository projects appear once. A product split across seven
   repositories is one entry with seven repositories listed, not seven projects.

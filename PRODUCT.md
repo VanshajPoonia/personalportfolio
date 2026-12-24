@@ -46,7 +46,7 @@ Work across the whole stack, from product UIs to an operating system kernel, pre
 ## Evidence on Hand
 
 - Case studies: ChronoOS, Project Management ATLAS, TensorTrail, Open models in the browser (`lib/data/case-studies.tsx`).
-- Open source: 5 merged and 9 open PRs, status verified 2026-11-12 (`lib/data/open-source.ts`).
+- Open source: 228 merged and 110 open PRs, status verified 2026-12-24 (`lib/data/open-source.json`).
 - Screenshots: ASCII Camera, Volt, Already Filed (`public/work/`). Other projects use architecture diagrams because no honest screenshot exists.
 - Research: one unpublished study with no results (`lib/data/research.ts`).
 - Résumé PDF at `public/vanshaj-poonia-resume.pdf`.
