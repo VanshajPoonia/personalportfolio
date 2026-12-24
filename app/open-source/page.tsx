@@ -254,7 +254,7 @@ export default function OpenSourcePage() {
       </Section>
 
       <Section width="wide" className="border-t border-border">
-        <SectionHeader title="Waiting for review" description="Projects where nothing of mine is merged yet." />
+        <SectionHeader title="Still open" description="Projects where nothing of mine is merged yet." />
         <ol className="border-t border-border">
           {contributionsByProject.filter((group) => group.merged === 0).map((group) => (
             <ProjectRow key={group.project.slug} group={group} />

@@ -12,8 +12,8 @@ import source from "./open-source.json"
  * since changed, the label is the thing that is out of date, not the work.
  *
  * Pull requests that were closed without merging are left out. Everything
- * merged or still open since 2026 is listed. The ones worth a paragraph have an
- * entry in `writeUps`; the rest show as one line with their diff size.
+ * merged since 2026 is listed. The ones worth a paragraph have an entry in
+ * `writeUps`; the rest show as one line with their diff size.
  */
 
 export type ContributionStatus = "merged" | "open"
@@ -299,7 +299,7 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "oras",
     name: "ORAS",
-    about: "A command line client that stores any kind of file in an OCI registry. Its CLI, website and Node.js bindings.",
+    about: "A command line client that stores any kind of file in an OCI registry. Its CLI, its website and the Node.js bindings for its Rust client.",
     repos: ["oras-project/oras", "oras-project/oras-www", "oras-project/rust-oci-client-node"],
   },
   {
@@ -500,7 +500,7 @@ interface Pull {
   /** Set when `commit` is a maintainer's merge commit that names my branch. */
   merge?: boolean
   title: string
-  /** Set by the refresh until the title has been written by hand. */
+  /** Set on a new row until its title has been written by hand. */
   new?: boolean
 }
 
