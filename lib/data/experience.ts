@@ -46,7 +46,7 @@ export const experience: ExperienceItem[] = [
     highlights: [
       "AOSSIE PictoPy: merged fixes for stale face clusters after folder deletion, video player accessibility and controls, and production zoom scrolling, plus CI lint checks and a workflow that auto-closes inactive merge-conflicted pull requests.",
       "Earlier merged contributions to Tailwind CSS, Appsmith, Google's Android FHIR SDK, QuestDB and Scrapy w3lib: docs, contributing guides and security policies.",
-      "Pull requests open in Plane, Layer5, Jaeger UI, Joplin, Rocket.Chat, OpenWISP, GoogleTest and Zulip.",
+      "Pull requests open in GitLab, Plane, Joplin, Rocket.Chat, OpenWISP, GoogleTest and Zulip.",
     ],
     technologies: ["TypeScript", "React", "Python", "C++", "GitHub Actions", "Ansible"],
     links: [{ label: "Every pull request", href: "/open-source" }],
