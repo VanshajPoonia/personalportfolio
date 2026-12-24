@@ -194,6 +194,63 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * One pull request on the open source page. Plain classes instead of utilities
+ * because the page prints hundreds of these rows.
+ */
+.pull {
+  display: grid;
+  gap: 0.375rem 1.5rem;
+  border-bottom: 1px solid var(--seam);
+  padding-block: 1rem;
+}
+.pull-state,
+.pull-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-stretch: 84%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.pull-state b {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.pull > a {
+  font-size: 0.9375rem;
+  line-height: 1.375;
+  text-wrap: pretty;
+}
+.pull a {
+  text-underline-offset: 4px;
+}
+.pull-meta a {
+  text-decoration: underline;
+}
+@media (max-width: 639px) {
+  .pull a {
+    padding-block: 0.75rem;
+    margin-block: -0.5rem;
+  }
+}
+.pull a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+@media (min-width: 640px) {
+  .pull {
+    grid-template-columns: 3fr 5fr 4fr;
+    align-items: baseline;
+  }
+  .pull-meta {
+    justify-content: flex-end;
+  }
+}
+
 /* The nameplate: the one place the width axis goes wide. */
 .nameplate {
   font-stretch: 115%;

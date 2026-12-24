@@ -82,7 +82,7 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "loom",
     name: "Loom",
-    about: "ClickHouse's shared memory, document search and code index for AI agents.",
+    about: "ClickHouse's shared memory, document search and code index for AI tools.",
     repos: ["ClickHouse/loom"],
   },
   {
@@ -683,6 +683,17 @@ function pick(ids: string[]) {
 /** Three picks for the homepage: two merged write-ups and the strongest open one. */
 export const contributionHighlights = pick(["pictopy-1392", "ente-14715", "plane-10232"])
 
+/** Six write-ups shown open at the top of the open source page. */
+export const selectedContributions = pick([
+  "pictopy-1392",
+  "ente-14715",
+  "headlamp-8493",
+  "loom-758",
+  "grafana-pathfinder-app-2510",
+  "layer5-8337",
+])
+const selected = new Set(selectedContributions.map((c) => c.id))
+
 /** Contributions grouped under their project, most merged first. */
 const writeUpOrder = Object.keys(writeUps)
 export const contributionsByProject = upstreamProjects
@@ -695,13 +706,13 @@ export const contributionsByProject = upstreamProjects
     return {
       project,
       writeUps: inOrder
-        .filter((c) => c.writeUp)
+        .filter((c) => c.writeUp && !selected.has(c.id))
         .sort(
           (a, b) =>
             Number(a.status === "open") - Number(b.status === "open") ||
             writeUpOrder.indexOf(a.id) - writeUpOrder.indexOf(b.id),
         ),
-      others: inOrder.filter((c) => !c.writeUp),
+      others: inOrder.filter((c) => !c.writeUp || selected.has(c.id)),
       merged: merged.length,
       open: open.length,
     }
