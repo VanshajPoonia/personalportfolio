@@ -29,8 +29,8 @@ app/
 
 ## Rendering
 
-Almost everything is a server component. The four client components exist
-because they need browser state and nothing else does:
+Almost everything is a server component. The client components below
+exist because they need browser state and nothing else does:
 
 | Component | Why it is a client component |
 | --- | --- |
@@ -40,6 +40,7 @@ because they need browser state and nothing else does:
 | `CursorGlow` | pointer events |
 | `ThemeToggle` | reads the resolved theme |
 | `CaseStudyNav` | IntersectionObserver for the active section |
+| `OpenHashTarget` | opens the folded project row that the URL hash names |
 
 `SiteShell` wraps every page so the header, footer, skip link, and landmark
 structure are declared once.

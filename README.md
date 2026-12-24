@@ -54,7 +54,8 @@ second copy of it.
 | `projects.ts` | Every project and archive entry, plus the filter logic |
 | `case-studies.tsx` | Long-form case-study bodies, keyed by project slug |
 | `experience.ts` | Roles (LinkedIn is the source of truth), education, skill groups |
-| `open-source.ts` | Upstream projects and contributions with verified merge status |
+| `open-source.json` | One line per pull request: title, verified status, date, size and commit |
+| `open-source.ts` | Upstream projects, write-ups, and the grouping and counts built from the JSON file |
 | `workbench.ts` | Notebook entries |
 | `blueprints.ts` | Incubator design studies |
 | `research.ts` | The in-progress study, its protocol, and what is not yet published |
@@ -78,26 +79,42 @@ from that one entry.
 
 ### Updating open-source contributions
 
-`lib/data/open-source.ts` holds curated entries, not a live GitHub feed, so
-statuses cannot silently rot into a lie. Before publishing a change, re-check
-each pull request and bump `contributionsLastVerified`:
+The pull requests are a checked list and not a live feed, so a status cannot
+silently rot into a lie. Two files hold them:
+
+- `lib/data/open-source.json` has the facts, one pull request per line, and the
+  date they were `verified`. `diff` is added lines, removed lines and files.
+  `date` is the merge date, or the opening date while it is open.
+- `lib/data/open-source.ts` has the words: the projects, the write-ups and the
+  six write-ups shown at the top of the page.
+
+Titles in the JSON file are written by hand. Say in plain words what the change
+does. `commit` is the commit the change landed as. Set `merge` when that is a
+maintainer's merge commit, which names my branch and not me. `host` is set to
+`gitlab` for GitLab.
+
+Before publishing a change, check each pull request again and update `verified`:
 
 ```bash
 gh api repos/OWNER/REPO/pulls/NUMBER \
-  -q '[(.number|tostring), .state, (.merged|tostring), (.additions|tostring), (.deletions|tostring)] | @tsv'
+  -q '[(.number|tostring), .state, (.merged|tostring), (.additions|tostring), (.deletions|tostring), .merge_commit_sha] | @tsv'
 ```
 
 Never list a fork as a contribution. Label an unmerged pull request `open`, and
 drop one that was closed without merging. To find new pull requests to add:
 
 ```bash
-gh search prs --author VanshajPoonia --limit 200 -- -user:VanshajPoonia
+gh search prs --author VanshajPoonia --limit 1000 -- -user:VanshajPoonia
 ```
 
-Each pull request belongs to a project in `upstreamProjects`. Give it a
-`writeUp` only when the problem and the fix are worth a paragraph; the rest
-show as one line with their diff size. Hacktoberfest-era docs PRs go in
-`earlierContributions`, which stays out of the headline counts.
+Each repository belongs to a project in `upstreamProjects`. Add an entry to
+`writeUps` only when the problem and the fix are worth a paragraph; the rest
+show as one line with their diff size. The docs pull requests from before 2026
+get their project names from `earlierNames` and stay out of the headline counts.
+
+The build fails when a repository has no project, a project has no pull
+requests, a merged one has no commit or a row is still marked `new`, which means
+its title has not been written yet.
 
 ### Updating experience
 
