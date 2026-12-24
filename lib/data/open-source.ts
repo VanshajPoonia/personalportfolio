@@ -69,8 +69,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "blowhorn",
     name: "Blowhorn",
-    about: "An AI social media manager. Its website, its tells bot-detection check and its Homebrew tap.",
-    repos: ["blowhorn-ai/blowhorn-site", "blowhorn-ai/tells", "blowhorn-ai/homebrew-tap"],
+    about: "An AI social media manager. Its website, its tells bot-detection check, its MCP server and its Homebrew tap.",
+    repos: ["blowhorn-ai/blowhorn-site", "blowhorn-ai/tells", "blowhorn-ai/blowhorn-mcp", "blowhorn-ai/homebrew-tap"],
     membership: "Member of the blowhorn-ai org since Nov 2026",
   },
   {
@@ -94,8 +94,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "layer5",
     name: "Layer5",
-    about: "The Layer5 community website, in the middle of a move from Gatsby to Hugo.",
-    repos: ["layer5io/layer5"],
+    about: "The Layer5 community website, in the middle of a move from Gatsby to Hugo, and the docs site.",
+    repos: ["layer5io/layer5", "layer5io/docs"],
   },
   {
     slug: "ansible",
@@ -106,8 +106,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "uutils",
     name: "uutils",
-    about: "Rust rewrites of the GNU command-line tools. Their awk and grep.",
-    repos: ["uutils/awk", "uutils/grep"],
+    about: "Rust rewrites of the GNU command-line tools. Their awk, grep and findutils, and their date parser.",
+    repos: ["uutils/awk", "uutils/grep", "uutils/findutils", "uutils/parse_datetime"],
   },
   {
     slug: "optiland",
@@ -118,8 +118,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "openwisp",
     name: "OpenWISP",
-    about: "Open-source network management for routers and Wi-Fi: an Ansible role and the Python libraries behind it.",
-    repos: ["openwisp/ansible-openwisp2", "openwisp/netjsonconfig", "openwisp/netdiff", "openwisp/openwisp-utils", "openwisp/openwisp-users"],
+    about: "Open-source network management for routers and Wi-Fi: an Ansible role, the controller and the Python libraries behind it.",
+    repos: ["openwisp/ansible-openwisp2", "openwisp/netjsonconfig", "openwisp/netdiff", "openwisp/openwisp-utils", "openwisp/openwisp-users", "openwisp/openwisp-controller"],
   },
   {
     slug: "ente",
@@ -172,8 +172,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "ubuntu",
     name: "Ubuntu",
-    about: "Ubuntu's project documentation, plus craft-application and lscompute from Canonical.",
-    repos: ["ubuntu/ubuntu-project-docs", "canonical/craft-application", "canonical/lscompute"],
+    about: "Ubuntu's project documentation, plus craft-application, craft-store, charmcraft and lscompute from Canonical.",
+    repos: ["ubuntu/ubuntu-project-docs", "canonical/craft-application", "canonical/craft-store", "canonical/charmcraft", "canonical/lscompute"],
   },
   {
     slug: "joplin",
@@ -196,14 +196,14 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "arrow",
     name: "Apache Arrow",
-    about: "The Rust implementation of Apache Arrow and Parquet.",
-    repos: ["apache/arrow-rs"],
+    about: "The Rust implementation of Apache Arrow and Parquet, its object store crate and the Go implementation.",
+    repos: ["apache/arrow-rs", "apache/arrow-rs-object-store", "apache/arrow-go"],
   },
   {
     slug: "qutip",
     name: "QuTiP",
-    about: "The Quantum Toolbox in Python, and its two optimal control packages.",
-    repos: ["qutip/qutip", "qutip/qutip-qoc", "qutip/qutip-qtrl"],
+    about: "The Quantum Toolbox in Python, its two optimal control packages and its JAX backend.",
+    repos: ["qutip/qutip", "qutip/qutip-qoc", "qutip/qutip-qtrl", "qutip/qutip-jax"],
   },
   {
     slug: "rocket-chat",
@@ -232,8 +232,8 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "kyverno",
     name: "Kyverno",
-    about: "A policy-as-code engine for Kubernetes.",
-    repos: ["kyverno/kyverno"],
+    about: "A policy-as-code engine for Kubernetes, and its website.",
+    repos: ["kyverno/kyverno", "kyverno/website"],
   },
   {
     slug: "pylint",
@@ -248,22 +248,10 @@ export const upstreamProjects: UpstreamProject[] = [
     repos: ["python/devguide"],
   },
   {
-    slug: "jaeger",
-    name: "Jaeger",
-    about: "The web UI for Jaeger, the CNCF distributed tracing platform.",
-    repos: ["jaegertracing/jaeger-ui"],
-  },
-  {
-    slug: "lnbits",
-    name: "LNbits",
-    about: "A Lightning wallet and accounts system.",
-    repos: ["lnbits/lnbits"],
-  },
-  {
     slug: "kiwix",
     name: "Kiwix",
-    about: "An offline reader for Wikipedia and other ZIM archives, written in JavaScript.",
-    repos: ["kiwix/kiwix-js"],
+    about: "An offline reader for Wikipedia and other ZIM archives, written in JavaScript, and openZIM's starter project for Python tools.",
+    repos: ["kiwix/kiwix-js", "openzim/_python-bootstrap"],
   },
   {
     slug: "zulip",
@@ -278,10 +266,10 @@ export const upstreamProjects: UpstreamProject[] = [
     repos: ["StingraySoftware/stingray"],
   },
   {
-    slug: "ecs-exporter",
-    name: "Prometheus ECS exporter",
-    about: "A Prometheus exporter for Amazon ECS.",
-    repos: ["prometheus-community/ecs_exporter"],
+    slug: "prometheus-exporters",
+    name: "Prometheus exporters",
+    about: "The Prometheus exporters for Amazon ECS and PostgreSQL.",
+    repos: ["prometheus-community/ecs_exporter", "prometheus-community/postgres_exporter"],
   },
   {
     slug: "jam",
@@ -292,8 +280,201 @@ export const upstreamProjects: UpstreamProject[] = [
   {
     slug: "mostro",
     name: "Mostro",
-    about: "A peer-to-peer Bitcoin exchange over Nostr. The core types it shares with its clients.",
-    repos: ["MostroP2P/mostro-core"],
+    about: "A peer-to-peer Bitcoin exchange over Nostr. Its server and the core types it shares with its clients.",
+    repos: ["MostroP2P/mostro-core", "MostroP2P/mostro"],
+  },
+  {
+    slug: "gitlab",
+    name: "GitLab",
+    about: "The DevOps platform. Its Rails and Vue application, editor language server, design system site, AI assistant service and Go service library.",
+    repos: ["gitlab-org/gitlab", "gitlab-org/editor-extensions/gitlab-lsp", "gitlab-org/gitlab-services/design.gitlab.com", "gitlab-org/modelops/applied-ml/code-suggestions/ai-assist", "gitlab-org/labkit"],
+    host: "gitlab.com",
+  },
+  {
+    slug: "opentelemetry",
+    name: "OpenTelemetry",
+    about: "The open standard for traces, metrics and logs. Its Go and JavaScript extensions and semantic conventions.",
+    repos: ["open-telemetry/opentelemetry-go-contrib", "open-telemetry/opentelemetry-js-contrib", "open-telemetry/semantic-conventions"],
+  },
+  {
+    slug: "oras",
+    name: "ORAS",
+    about: "A command line client that stores any kind of file in an OCI registry. Its CLI, website and Node.js bindings.",
+    repos: ["oras-project/oras", "oras-project/oras-www", "oras-project/rust-oci-client-node"],
+  },
+  {
+    slug: "kubescape",
+    name: "Kubescape",
+    about: "A Kubernetes security scanner. Its CLI, Helm charts, Git URL library, Headlamp plugin and GitHub action.",
+    repos: ["kubescape/kubescape", "kubescape/helm-charts", "kubescape/go-git-url", "kubescape/headlamp-plugin", "kubescape/github-action"],
+  },
+  {
+    slug: "nicegui",
+    name: "NiceGUI",
+    about: "A Python library for building web interfaces.",
+    repos: ["zauberzeug/nicegui"],
+  },
+  {
+    slug: "kestra",
+    name: "Kestra",
+    about: "A workflow orchestrator driven by YAML, and its command line tool.",
+    repos: ["kestra-io/kestra", "kestra-io/kestractl"],
+  },
+  {
+    slug: "lima",
+    name: "Lima",
+    about: "Linux virtual machines with a focus on running containers.",
+    repos: ["lima-vm/lima"],
+  },
+  {
+    slug: "meshery",
+    name: "Meshery",
+    about: "A manager for cloud native infrastructure. Its server, website and performance test action.",
+    repos: ["meshery/meshery", "meshery/meshery.io", "layer5io/meshery-performance-action"],
+  },
+  {
+    slug: "mitiq",
+    name: "Mitiq",
+    about: "A Python toolkit for error mitigation on quantum computers.",
+    repos: ["unitaryfoundation/mitiq"],
+  },
+  {
+    slug: "grafana",
+    name: "Grafana",
+    about: "The dashboard and observability platform, with its Mimir metrics store and Tempo tracing backend.",
+    repos: ["grafana/grafana", "grafana/mimir", "grafana/tempo"],
+  },
+  {
+    slug: "open-food-facts",
+    name: "Open Food Facts",
+    about: "An open database of food products. Its API docs, folksonomy API, Ruby client and web components.",
+    repos: ["openfoodfacts/documentation", "openfoodfacts/folksonomy_api", "openfoodfacts/openfoodfacts-ruby", "openfoodfacts/openfoodfacts-webcomponents"],
+  },
+  {
+    slug: "clickhouse-clients",
+    name: "ClickHouse clients",
+    about: "The Go, Python and C++ clients for the ClickHouse database, and its Flink connector.",
+    repos: ["ClickHouse/clickhouse-go", "ClickHouse/clickhouse-connect", "ClickHouse/clickhouse-cpp", "ClickHouse/flink-connector-clickhouse"],
+  },
+  {
+    slug: "sqlparser",
+    name: "DataFusion SQL parser",
+    about: "An extensible SQL lexer and parser for Rust.",
+    repos: ["apache/datafusion-sqlparser-rs"],
+  },
+  {
+    slug: "iceberg",
+    name: "Apache Iceberg",
+    about: "The Rust implementation of the Iceberg table format.",
+    repos: ["apache/iceberg-rust"],
+  },
+  {
+    slug: "airflow",
+    name: "Apache Airflow",
+    about: "A platform for writing, scheduling and monitoring workflows.",
+    repos: ["apache/airflow"],
+  },
+  {
+    slug: "open-library",
+    name: "Open Library",
+    about: "The Internet Archive's open catalogue of books.",
+    repos: ["internetarchive/openlibrary"],
+  },
+  {
+    slug: "agent-sandbox",
+    name: "Agent Sandbox",
+    about: "Isolated, stateful sandboxes for workloads on Kubernetes.",
+    repos: ["kubernetes-sigs/agent-sandbox"],
+  },
+  {
+    slug: "kueue",
+    name: "Kueue",
+    about: "Job queueing for Kubernetes.",
+    repos: ["kubernetes-sigs/kueue"],
+  },
+  {
+    slug: "qiskit",
+    name: "Qiskit",
+    about: "The documentation for IBM's quantum computing toolkit.",
+    repos: ["Qiskit/documentation"],
+  },
+  {
+    slug: "kepler",
+    name: "Kepler",
+    about: "The Kubernetes operator for Kepler, which measures energy use.",
+    repos: ["sustainable-computing-io/kepler-operator"],
+  },
+  {
+    slug: "perses",
+    name: "Perses",
+    about: "The core and community plugins for the Perses dashboard tool.",
+    repos: ["perses/plugins"],
+  },
+  {
+    slug: "percona",
+    name: "Percona",
+    about: "The docs for Percona's MySQL operator for Kubernetes.",
+    repos: ["percona/k8spxc-docs"],
+  },
+  {
+    slug: "cuda-quantum",
+    name: "CUDA-Q",
+    about: "NVIDIA's C++ and Python platform for quantum and classical programs.",
+    repos: ["NVIDIA/cuda-quantum"],
+  },
+  {
+    slug: "qbraid",
+    name: "qBraid",
+    about: "A quantum runtime framework that works across platforms.",
+    repos: ["qBraid/qBraid"],
+  },
+  {
+    slug: "vector",
+    name: "Vector",
+    about: "A pipeline for logs, metrics and other observability data.",
+    repos: ["vectordotdev/vector"],
+  },
+  {
+    slug: "kornia",
+    name: "Kornia",
+    about: "A geometric computer vision library for Python.",
+    repos: ["kornia/kornia"],
+  },
+  {
+    slug: "better-auth",
+    name: "Better Auth",
+    about: "An authentication framework for TypeScript.",
+    repos: ["better-auth/better-auth"],
+  },
+  {
+    slug: "crewai",
+    name: "CrewAI",
+    about: "A Python framework for multi-agent workflows.",
+    repos: ["crewAIInc/crewAI"],
+  },
+  {
+    slug: "docling",
+    name: "Docling",
+    about: "A document conversion tool. Its API service and job runner.",
+    repos: ["docling-project/docling-serve", "docling-project/docling-jobkit"],
+  },
+  {
+    slug: "concord",
+    name: "Concord",
+    about: "Live messaging between coding assistants.",
+    repos: ["Get-Concord-AI/concord-mcp"],
+  },
+  {
+    slug: "nanocoder",
+    name: "Nanocoder",
+    about: "A coding assistant for the terminal, built by a community collective.",
+    repos: ["Nano-Collective/nanocoder"],
+  },
+  {
+    slug: "bdk",
+    name: "Bitcoin Dev Kit",
+    about: "The language bindings for the Bitcoin Dev Kit.",
+    repos: ["bitcoindevkit/bdk-ffi"],
   },
 ]
 
@@ -435,11 +616,6 @@ const writeUps: Record<string, NonNullable<Contribution["writeUp"]>> = {
       "GoogleTest prints filter, shard, and shuffle notes at startup with no way to silence them individually, which makes long filter strings drown the output. Added three independent boolean flags, each defaulting to the current behaviour.",
     tags: ["C++", "Testing"],
   },
-  "jaeger-ui-4718": {
-    summary:
-      "Expand and collapse controls in the trace view used role=\"switch\", so screen readers announced them as on/off switches. Moved them to buttons with aria-expanded, and compared Chrome's accessibility tree before and after.",
-    tags: ["TypeScript", "React", "Accessibility"],
-  },
 }
 
 export const contributionsLastVerified = source.verified
@@ -458,6 +634,7 @@ function fromPull(pull: Pull): Contribution {
   if (!project) throw new Error(`${repo} belongs to no project`)
   if (pull.new) throw new Error(`${id} still needs a title written by hand`)
   if (pull.status !== "merged" && pull.status !== "open") throw new Error(`${id} has status ${pull.status}`)
+  if (pull.status === "merged" && !pull.commit) throw new Error(`${id} is merged but has no commit`)
 
   return {
     id,

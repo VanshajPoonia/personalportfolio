@@ -68,7 +68,7 @@ export function OpenSourcePreview() {
         description={
           <>
             {contributionCounts.merged} pull requests merged and {contributionCounts.open} open, across{" "}
-            {contributionCounts.projects} projects I did not start. Each status was checked against GitHub on{" "}
+            {contributionCounts.projects} projects I did not start. Each status was checked at its source on{" "}
             {contributionsLastVerified}.
           </>
         }
