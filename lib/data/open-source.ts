@@ -694,6 +694,26 @@ export const selectedContributions = pick([
 ])
 const selected = new Set(selectedContributions.map((c) => c.id))
 
+/** What a merged pull request changed, as one line before and one line after. */
+export const beforeAndAfter = (
+  [
+    ["ente-14715", "7.3 s of CPU and a 33 MB log in ten seconds", "0.25 s of CPU and a 441 byte log"],
+    ["awk-197", "A broken regex like /(/ crashed awk", "An error message and exit status 2"],
+    ["headlamp-8493", "Helm uninstall, rollback and upgrade ran after a denied lookup", "They stop with 403 or 500"],
+    ["pictopy-1349", "Regrouping faces in a large library failed after ten seconds", "Runs in the background until it is done"],
+    ["pictopy-1392", "Deleted folders left their faces in the gallery", "The faces go with the folder"],
+    ["pictopy-1374", "Screen readers could not see the video progress bar", "A real slider that works from the keyboard"],
+    ["loom-758", "GraphQL files were indexed as plain text", "Types, fields and links can be searched"],
+    ["xarray-11917", "Saving a CDF5 file without naming an engine raised an error", "The right engine is picked and the file is written"],
+    ["grafana-pathfinder-app-2510", "Dozens of block ids had to be written by hand", "One command adds them and checks the guide"],
+    ["layer5-8337", "No way to tell which old links the new site had lost", "All 1,483 are listed and CI reports what is missing"],
+  ] as const
+).map(([id, before, after]) => {
+  const [contribution] = pick([id])
+  if (contribution.status !== "merged") throw new Error(`${id} is not merged`)
+  return { contribution, before, after }
+})
+
 /** Contributions grouped under their project, most merged first. */
 const writeUpOrder = Object.keys(writeUps)
 export const contributionsByProject = upstreamProjects

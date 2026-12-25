@@ -9,6 +9,7 @@ import { Section, SectionHeader } from "@/components/layout/section"
 import { ContributionBadge, Lamp } from "@/components/ui/status-badge"
 import { ExternalLink, TechList } from "@/components/ui/external-link"
 import {
+  beforeAndAfter,
   contributionCounts,
   contributionsByProject,
   contributionsLastVerified,
@@ -137,6 +138,30 @@ function PullRow({ contribution, showProject = false }: { contribution: Contribu
   )
 }
 
+/** What the project did before the change and what it does now. */
+function ChangeRow({ row: { contribution, before, after } }: { row: (typeof beforeAndAfter)[number] }) {
+  const { project, ref, url, title, date } = contribution
+  return (
+    <li className="change">
+      <span className="change-source">
+        <b>{project}</b>
+        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${title}, ${project} ${ref}`} aria-describedby="new-tab">
+          {ref}
+        </a>
+        <span>{formatDate(date)}</span>
+      </span>
+      <span className="text-muted-foreground">
+        <span className="sr-only">Before: </span>
+        {before}
+      </span>
+      <span className="font-medium">
+        <span className="sr-only">Now: </span>
+        {after}
+      </span>
+    </li>
+  )
+}
+
 type Group = (typeof contributionsByProject)[number]
 
 /** One project, folded to a single row until someone wants its pull requests. */
@@ -233,6 +258,20 @@ export default function OpenSourcePage() {
         <span id="new-tab" hidden>
           opens in a new tab
         </span>
+        <SectionHeader title="Before and after" description="Ten merged changes, by what they did for the people using the project." />
+        <div aria-hidden="true" className="change label hidden text-muted-foreground sm:grid">
+          <span>Project</span>
+          <span>Before</span>
+          <span>Now</span>
+        </div>
+        <ul className="border-t border-border sm:border-t-0">
+          {beforeAndAfter.map((row) => (
+            <ChangeRow key={row.contribution.id} row={row} />
+          ))}
+        </ul>
+      </Section>
+
+      <Section width="wide" className="border-t border-border">
         <SectionHeader title="Six worth reading" description="The problem, the change and what it did." />
         <ol className="grid gap-x-12 lg:grid-cols-2 lg:[&>li:nth-child(2)]:pt-0 lg:[&>li:nth-last-child(2)]:border-b-0">
           {selectedContributions.map((contribution) => (

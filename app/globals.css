@@ -251,6 +251,51 @@
   }
 }
 
+/* One row of the before and after list on the open source page. */
+.change {
+  gap: 0.375rem 2rem;
+  border-bottom: 1px solid var(--seam);
+  padding-block: 1rem;
+}
+li.change {
+  display: grid;
+  font-size: 0.9375rem;
+  line-height: 1.375;
+}
+.change-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.change-source b {
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.change-source a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.change-source a:hover {
+  color: var(--foreground);
+}
+@media (max-width: 639px) {
+  .change-source a {
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+}
+@media (min-width: 640px) {
+  .change {
+    grid-template-columns: 4fr 4fr 4fr;
+    align-items: baseline;
+  }
+}
+
 /* The nameplate: the one place the width axis goes wide. */
 .nameplate {
   font-stretch: 115%;
