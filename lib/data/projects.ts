@@ -159,8 +159,8 @@ export const projects: Project[] = [
     github: "https://github.com/VanshajPoonia/already-filed",
     deployment: { status: "live", url: "https://vanshajpoonia.github.io/already-filed/" },
     media: {
-      desktop: "/work/already-filed-desktop.webp",
-      alt: "IssueTwin on a snapshot of ollama/ollama: 51 of 2,585 open issues flagged, the first pairing issue 17438 with the earlier issue 17437 and a button to copy the duplicate comment",
+      desktop: "/work/issuetwin-desktop.webp",
+      alt: "The IssueTwin page: find the GitHub issues that were already filed, with a box for a repository and a button to find the duplicates",
     },
   },
   {
